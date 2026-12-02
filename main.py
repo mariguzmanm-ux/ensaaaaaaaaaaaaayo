@@ -44,6 +44,35 @@ def agregar_juego():
     })
     print("Juego agregado correctamente.")
 
+def consultar_juego():
+    codigo = input("Ingrese código a buscar: ").strip()
+    pos = buscar_juego(codigo)
+    if pos == -1:
+        print("Juego no encontrado.")
+    else:
+        j = juegos[pos]
+        print(f"Código: {j['codigo']} | Título: {j['titulo']} | Precio: ${j['precio']}")
+
+def actualizar_precio():
+    codigo = input("Ingrese código del juego a actualizar: ").strip()
+    pos = buscar_juego(codigo)
+    if pos == -1:
+        print("Juego no encontrado.")
+        return
+
+    try:
+        nuevo_precio = int(input("Ingrese el nuevo precio: "))
+    except ValueError:
+        print("Error: El precio debe ser un número entero.")
+        return
+
+    if not validar_precio(nuevo_precio):
+        print("Error: El precio debe ser mayor a 0.")
+        return
+
+    juegos[pos]["precio"] = nuevo_precio
+    print("Precio actualizado con éxito.")
+
 def menu():
     while True:
         print("\n--- GESTIÓN DE VIDEOJUEGOS ---")
@@ -56,9 +85,9 @@ def menu():
         if opcion == "1":
             agregar_juego()
         elif opcion == "2":
-            print("Función buscar pendiente...")
+            consultar_juego()
         elif opcion == "3":
-            print("Función actualizar pendiente...")
+            actualizar_precio()
         elif opcion == "4":
             print("Saliendo del sistema...")
             break
